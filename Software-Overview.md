@@ -1,5 +1,5 @@
 
-This repository contains a suite of tools for trace-based analysis of non-deterministic behavior in MPI applications. The core components of this tool suite are as follows.  More detail for each can be found in sections below: 
+This repository contains a suite of tools for trace-based analysis of non-deterministic behavior in MPI applications. The core components of this tool suite are as follows.  More detail for each can be found in sections below and in the publications listed in the ['Additional Details'](https://github.com/TauferLab/ANACIN-X/wiki/Additional-Project-Details#publications) wiki page. 
 * [**A Framework for Characterizing Root Sources of Non-Determinism as Graph Similarity**](#anacin-x-framework-outline): To meet the challenges of non-determinism in HPC applications, we design a workflow for approximating the measure of non-determinism in a programs execution via graph kernel analysis.  This workflow is broken down into the following four stages that are described in more detail below this list:
   1. Execution Trace Collection
   2. Event Graph Construction
