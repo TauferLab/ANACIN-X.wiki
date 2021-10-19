@@ -1,5 +1,5 @@
 
-The following is a list of dependencies for ANACIN-X.  **Note** that if you follow the procedures on the [installation wiki page]() for installation, you do not need to install the dependencies one at a time.  If your system supports it, we strongly recommend using the scripts provided to install the software, as described on the [installation wiki page]().
+The following is a list of dependencies for ANACIN-X.  **Note** that if you follow the procedures on the [installation wiki page](https://github.com/TauferLab/ANACIN-X/wiki/Installation) for installation, you do not need to install the dependencies one at a time.  If your system supports it, we strongly recommend using the scripts provided to install the software, as described on the [installation wiki page](https://github.com/TauferLab/ANACIN-X/wiki/Installation).
 
 ### Installed by User
 The following packages need to be installed by the user:
