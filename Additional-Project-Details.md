@@ -1,5 +1,5 @@
 
-## Project Team:
+## Project Team
 
 Developers:
 * Nick Bell
@@ -11,7 +11,7 @@ Project Advisors:
 * Dr. Sanjukta Bhowmick
 * Dr. Michela Taufer (Project Lead)
 
-## Publications:
+## Publications
 	
 Patrick Bell, Kae Suarez, Dylan Chapp, Nigel Tan, Sanjukta Bhowmick, and Michela Taufer. **ANACIN-X: A Software Framework for Studying Non-determinism in MPI Applications.** *Software Impacts, 10:100151*, (2021).
 
@@ -23,7 +23,7 @@ D. Chapp, K. Sato, D. Ahn, and M. Taufer. **Record-and-Replay Techniques for HPC
 
 D. Chapp, T. Johnston, and M. Taufer. **On the Need for Reproducible Numerical Accuracy through Intelligent Runtime Selection of Reduction Algorithms at the Extreme Scale.** *In Proceedings of IEEE Cluster Conference, pp. 166 – 175. Chicago, Illinois, USA.* September 8 – 11, 2015.
 
-## Copyright and License:
+## Copyright and License
 
 Copyright (c) 2021, Global Computing Lab
 
