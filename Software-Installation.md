@@ -1,4 +1,3 @@
-## Software Installation
 
 **Important**: Please read the instructions in this page in order.  Effective use of this software is dependent on correct installation of all dependencies.  Since there are a collection of dependencies, we provide tools for automating the process.  So read through the instructions carefully.  For a list of dependecies, see [this wiki page]()
 
