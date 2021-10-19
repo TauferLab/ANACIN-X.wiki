@@ -1,7 +1,7 @@
 
 ANACIN-X must be run alongside another application.  There are 2 categories of this, and we will describe each.
-* Firstly, for demonstration purposes, ANACIN-X comes packaged with 3 non-deterministic benchmark applications to analyze. These benchmark applications are accompanied by automation scripts to simplify the process of running ANACIN-X with them. See the section below for options.  See [here](##running-anacin-x-with-a-benchmark-application) for instructions on using this.
-* Secondly, for running ANACIN-X with an external application (e.g., a user defined communication pattern such as MiniAMR or MCB Grid), we will describe the procedure for running the ANACIN-X framework.  See [here](##running-anacin-x-with-an-external-application) for instructions on using this.
+* Firstly, for demonstration purposes, ANACIN-X comes packaged with 3 non-deterministic benchmark applications to analyze. These benchmark applications are accompanied by automation scripts to simplify the process of running ANACIN-X with them. See the section below for options.  See [here](#running-anacin-x-with-a-benchmark-application) for instructions on using this.
+* Secondly, for running ANACIN-X with an external application (e.g., a user defined communication pattern such as MiniAMR or MCB Grid), we will describe the procedure for running the ANACIN-X framework.  See [here](#running-anacin-x-with-an-external-application) for instructions on using this.
 
 ## Running ANACIN-X with A Benchmark Application
 
