@@ -94,9 +94,9 @@ Be aware that if you run the project on some machines and some job queues, there
 ## Running ANACIN-X with an External Application
 
 As stated in the [Software Overview page](https://github.com/TauferLab/ANACIN-X/wiki/Software-Overview#anacin-x-framework-outline) of this wiki, there are 3 major stages of the ANACIN-X framework prior to visualization.  We will describe how to use each of these.  As a reminder, the three stages are:
-* Execution Trace Collection
-* Event Graph Construction
-* Event Graph Kernel Analysis
+* [Execution Trace Collection](#execution-trace-collection)
+* [Event Graph Construction](#event-graph-construction)
+* [Event Graph Kernel Analysis](#event-graph-kernel-analysis)
 
 Be sure to install all dependencies listed in the [Dependencies page](https://github.com/TauferLab/ANACIN-X/wiki/Dependencies) prior to running the stages. 
 
