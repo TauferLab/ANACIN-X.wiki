@@ -1,4 +1,18 @@
 
+## Supported Systems
+
+Currently, the software supports the following types of scheduler systems for job submission on a benchmark application.  Make sure that you are running on one of these:
+* LSF scheduled systems (ex. Tellico)
+* Slurm scheduled systems (ex. Stampede2)
+* Unscheduled systems (ex. Jetstream, personal computers)
+
+You can run the code on a different scheduler system by passing the unscheduled script into a job on your system.  However, it will not start separate application executions in parallel unless you change the submission scripts to work for your scheduler.
+
+**Important**: Please refer to the list of command line switches above to determine what settings you can configure.  If your system cannot support the settings requested, then you will need to change them.  The program will not run correctly if you request more processes or nodes than are available in your computer.
+
+Note that if you are trying to generate a callstack visualization, it is strongly recommended to do so on a system that is not running through a virtual machine.  Errors can arise during visualization associated with callstack identification.  
+If you are only generating a KDTS visualization, then this is not a limitation.
+
 ## Project Team
 
 Developers:
