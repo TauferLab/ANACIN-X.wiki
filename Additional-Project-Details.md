@@ -28,14 +28,19 @@ Project Advisors:
 ## Publications
 	
 Patrick Bell, Kae Suarez, Dylan Chapp, Nigel Tan, Sanjukta Bhowmick, and Michela Taufer. **ANACIN-X: A Software Framework for Studying Non-determinism in MPI Applications.** *Software Impacts, 10:100151*, (2021).
+[Link to Publication](https://www.sciencedirect.com/science/article/pii/S2665963821000634)
 
 D. Chapp, N. Tan, S. Bhowmick, and M. Taufer. **Identifying Degrees and Sources of Non-Determinism in MPI Applications via Graph Kernels.** *Journal of IEEE Transactions on Parallel and Distributed Systems (IEEE TPDS)*, (2021).
+[Link to Publication](https://ieeexplore.ieee.org/document/9435018)
 
 D. Chapp, D. Rorabaugh, K. Sato, D. Ahn, and M. Taufer. **A Three-phase Workflow for General and Expressive Representations of Nondeterminism in HPC Applications.** *International Journal of High-Performance Computing Applications(IJHPCA), 1175-1184* (2019).
+[Link to Publication](https://journals.sagepub.com/doi/abs/10.1177/1094342019868826?journalCode=hpcc)
 
 D. Chapp, K. Sato, D. Ahn, and M. Taufer. **Record-and-Replay Techniques for HPC Systems: A survey.** *Journal of Supercomputing Frontiers and Innovations, 5(1):11-30.* (2018).
+[Link to Publication](https://dl.acm.org/doi/abs/10.14529/jsfi180102)
 
 D. Chapp, T. Johnston, and M. Taufer. **On the Need for Reproducible Numerical Accuracy through Intelligent Runtime Selection of Reduction Algorithms at the Extreme Scale.** *In Proceedings of IEEE Cluster Conference, pp. 166 – 175. Chicago, Illinois, USA.* September 8 – 11, 2015.
+[Link to Publication](https://ieeexplore.ieee.org/document/7307581)
 
 ## Copyright and License
 
