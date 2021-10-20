@@ -13,7 +13,7 @@ The following packages will be installed via spack:
 * cmake
 * igraph
 * nlohmann-json
-* libunwind
+* libunwind (Optional for use with CSMPI submodule)
 * spdlog
 
 ### Installed by Conda
@@ -30,7 +30,7 @@ The following packages will be installed via pip:
 * python-igraph
 * mpi4py
 * graphkernels
-* ipyfilechooser
+* ipyfilechooser (For use in Jupyter Notebook)
 
 ### Submodule Packages
 The following packages will be installed as submodules to the installation of ANACIN-X:
