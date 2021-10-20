@@ -11,9 +11,10 @@ Non-deterministic results often arise unexpectedly in High Performance Computing
   1. [Visualizing Benchmark Application Data](https://github.com/TauferLab/ANACIN-X/wiki/Visualization#benchmark-application-data-visualization)
   2. [Visualizing External Application Data](https://github.com/TauferLab/ANACIN-X/wiki/Visualization#external-application-data-visualization)
 * [Additional Project Details](https://github.com/TauferLab/ANACIN-X/wiki/Additional-Project-Details)
-  1. The project team
-  2. Publications associated with the software
-  3. Copyright and license information
+  1. Supported systems
+  2. The project team
+  3. Publications associated with the software
+  4. Copyright and license information
 
 
 
