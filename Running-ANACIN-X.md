@@ -114,7 +114,12 @@ Be sure to configure all the PMPI tools prior to tracing.  And be sure to link t
 Your command to trace your application will likely look something of the form:
 
 ```
-LD_PRELOAD=<path to libpnmpi.so> PNMPI_LIB_PATH=<path to pnmpi linking directory> PNMPI_CONF=<path to pnmpi configuration directory> mpirun -np [number of processes] [application executable to be traced] [arguments to traced application]
+LD_PRELOAD=<libpnmpi.so path> PNMPI_LIB_PATH=<pnmpi linking directory> PNMPI_CONF=<pnmpi config directory> mpirun -np P E A
+
+Positional Arguments:
+P    Number of MPI processes requested
+E    Application executable to be traced
+A    Arguments to traced application
 ```
 
 You will need to run the above command many times to produce a sample of traces.  The traces across runs will be compared in subsequent stages.  
@@ -130,10 +135,14 @@ Dumpi_to_graph must be configured prior to use.  Please see the dumpi_to_graph [
 Use a command of the following form to construct an event graph from the traces within one run directory.  Note that dumpi_to_graph is designed to be parallelized using MPI.
 
 ```
-mpirun -np [number of MPI processes requested] [executable file for dumpi_to_graph found in its build directory] [configuration file for dumpi_to_graph found in its config directory] [path to a trace file directory (i.e., a run directory)]
-```
+mpirun -np P dE dC R
 
-An automation file titled 'build_graph.sh' is provided within the 'anacin-x/workflow_scripts' directory to implement the above command.  The build_graph.sh script must take as arguments all 4 of the arguments listed in the above command in the order they appear.
+Positional Arguments:
+P    Number of MPI processes requested
+dE   dumpi_to_graph executable file (should be found in dumpi_to_graphs build directory)
+dC   dumpi_to_graph configuration file (likely found in dumpi_to_graphs config directory)
+R    Path to a directory storing traces (i.e., a run directory)
+```
 
 The above command must be run for each run directory.  An event graph will be stored in each run directory that the above command is used on.  Then the event graphs can be compared in the next stage of ANACIN-X.
 
@@ -148,10 +157,13 @@ The first of these, slice extraction, requires the use of a policy file to defin
 Event graph slice extraction must take place for each event graph.  Once you have decided on a slicing policy to use, run the following command for each event graph using the extract slices script 'anacin-x/event_graph_analysis/extract_slice.py'.  Note that this script is parallelized using mpi4py.
 
 ```
-mpirun -np [number of MPI processes requested] [full path to extract_slices.py script] [full path to event graph from one run] [full path to slicing policy file] -o "slices"
-```
+mpirun -np P anacin-x/event_graph_analysis/extract_slice.py EG SP -o "slices"
 
-An automation file titled 'extract_slices.sh' is provided within the 'anacin-x/workflow_scripts' directory to implement the above command.  The extract_slices.sh script must take as arguments all 4 of the arguments listed in the above command in the order they appear.
+Positional Arguments:
+P    Number of MPI processes requested
+EG   An event graph file (graphml) from one run directory
+SP   Slicing policy file found in the 'anacin-x/event_graph_analysis/slicing_policies' directory
+```
 
 After slice extraction is complete for all event graphs, the final step to creating kernel distance data is kernel calculations on the event graph slices.
 
@@ -162,7 +174,16 @@ To run this script, you will need to select a graph kernel policy file.  We sugg
 Finally, run the following command to generate kernel distance data.
 
 ```
-mpirun -np [number of MPI processes requested] [full path to compute_kernel_distance_time_series.py script] [directory storing each run directory] [full path to graph kernel policy file] --slicing_policy [full path to slicing policy file] -o "kdts.pkl" --slice_dir_name "slices" [-c (only to be used if you traced your application with CSMPI to collect callstack data)]
+mpirun -np P anacin-x/event_graph_analysis/compute_kernel_distance_time_series.py T KP --slicing_policy SP -o "kdts.pkl" --slice_dir_name "slices" [-c]
+
+Positional Arguments:
+P    Number of MPI processes requested
+T    Directory storing all run directories
+KP   Graph kernel policy file found in the 'anacin-x/event_graph_analysis/graph_kernel_policies' directory
+SP   Slicing policy file found in the 'anacin-x/event_graph_analysis/slicing_policies' directory
+
+Options:
+-c   Include this if you traced your application with CSMPI to collect callstack data
 ```
 
 Unlike the previous stages of the workflow, the kernel calculation command above only takes place once for all runs of the traced application.
