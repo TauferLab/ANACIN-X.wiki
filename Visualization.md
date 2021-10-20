@@ -40,17 +40,35 @@ If you are generating a kdts visualization for your own data, you will first nee
 Once you've gathered the needed inputs, return to the project directory where you submitted jobs from.  From there, input the following command:
 
 ```
-python3 anacin-x/event_graph_analysis/visualization/make_message_nd_plot.py [Path to 'kdts.pkl' file with file name] [The type of communication pattern you used] [Path to kernel json used to generate kdts file] [The name of a file to store the visualization in (excluding the file type)] [Lowest percentage of message non-determinism used in decimal format] [The message non-determinism percent step size in decimal format] [Highest percent of message non-determinism used in decimal format] [--nd_neighbor_fraction <topological non-determinism percent in decimal format> (only used for unstructured mesh communication pattern)]
+python3 anacin-x/event_graph_analysis/visualization/make_message_nd_plot.py KDTS CP KP Ou NDPl NDPs NDPh [--nd_neighbor_fraction NDPt]
+
+Positional Arguments
+KDTS  Kernel distance time series file
+CP    The type of communication pattern benchmark used (i.e., message_race, amg2013, or unstructured_mesh)
+KP    Graph kernel policy file used to generate data
+Ou    Output file to store the visualization in, excluding the file type (e.g., output_file or kdts_visualization)
+NDPl  Lowest percentage of message non-determinism used in decimal format
+NDPs  The message non-determinism percent step size in decimal format
+NDPh  Highest percent of message non-determinism used in decimal format
+
+Options:
+--nd_neighbor_fraction NDPt  Used only for visualizations of unstructured mesh data to identiy the topological non-determinism percent in decimal format
 ```
 
 If you are generating a kdts visualization from provided sample kdts data, then do the following steps:
-1. Get the full path to the root of your ANACIN-X project. (It should be of the form '/home/<your_path>/ANACIN-X/')
-2. Get the full path to the provided sample kdts file you're using. (It should be of the form '/home/<your\_path>/ANACIN-X/sample\_kdts/<kdts_file_name>')
+1. Get the full path to the root of your ANACIN-X project.
+2. Get the full path to the provided sample kdts file you're using. (Found within the 'sample\_kdts/' directory)
 3. Get the name of the communication pattern used from the name of the kdts file you're using. (The file name should be of the form samp\_<communication pattern name>\_kdts\_<parameters used>.pkl)
 4. Then use the following command from the root project directory to generate a .png visualization for the provided data.
 
 ```
-python3 anacin-x/event_graph_analysis/visualization/make_message_nd_plot.py [Path to 'kdts.pkl' file with file name] [The type of communication pattern you used] anacin-x/event_graph_analysis/graph_kernel_policies/wlst_5iters_logical_timestamp_label.json [The name of a file to store the visualization in (excluding the file type)] 0.0 0.1 1.0
+python3 anacin-x/event_graph_analysis/visualization/make_message_nd_plot.py KDTS CP KP Ou 0.0 0.1 1.0
+
+Positional Arguments
+KDTS  Kernel distance time series file
+CP    The type of communication pattern benchmark used (i.e., message_race, amg2013, or unstructured_mesh)
+KP    Graph kernel policy file used to generate data (i.e., anacin-x/event_graph_analysis/graph_kernel_policies/wlst_5iters_logical_timestamp_label.json)
+Ou    Output file to store the visualization in, excluding the file type (e.g., output_file or kdts_visualization)
 ```
 
 A png file that visualizes the relationship between kernel distance and percentage of message non-determinism in your communication pattern will be produced and placed in the working directory if no absolute path is given for output or in the absolute path provided as an output file.  Note that there's no need to include the file type (.png) at the end of your output file name, as it will be attached automatically.
@@ -64,11 +82,21 @@ If you are generating a callstack visualization, you will need to input the foll
 **Note**, also for the second of the following commands, running the script 'callstack_analysis.py', may take a few minutes time to complete:
 
 ```
-python3 anacin-x/event_graph_analysis/anomaly_detection.py [Path to 'kdts.pkl' file with file name] anacin-x/event_graph_analysis/anomaly_detection_policies/all.json -o flagged_indices.pkl
+python3 anacin-x/event_graph_analysis/anomaly_detection.py KDTS anacin-x/event_graph_analysis/anomaly_detection_policies/all.json -o flagged_indices.pkl
 
-python3 anacin-x/event_graph_analysis/callstack_analysis.py ['flagged_indices.pkl file name with same path as 'kdts.pkl'] [Path to 'kdts.pkl' file with file name] apps/comm_pattern_generator/build/comm_pattern_generator
+Positional Arguments:
+KDTS  Kernel distance time series file
 
-python3 anacin-x/event_graph_analysis/visualization/visualize_callstack_report.py ['non_anomaly_report_for_policy_all.txt' file name with same path as 'kdts.pkl'] --plot_type="bar_chart"
+python3 anacin-x/event_graph_analysis/callstack_analysis.py FI KDTS apps/comm_pattern_generator/build/comm_pattern_generator
+
+Positional Arguments:
+FI    Flagged indices pickle file produced by by 'anomaly_detection.py (will have the same path as kdts.pkl file)
+KDTS  Kernel distance time series file
+
+python3 anacin-x/event_graph_analysis/visualization/visualize_callstack_report.py AR --plot_type="bar_chart"
+
+Positional Arguments:
+AR    Anomaly report file with same path as kdts.pkl file (i.e., 'non_anomaly_report_for_policy_all.txt')
 ```
 
 If the above commands completed with no errors, you will find a file titled 'callstack_distribution.png' within your project directory that will visualize the relative normalized frequencies of callstacks within your communication pattern.  In particular, it will visualize the relative likelihood that each callstack function has an impact on non-determinism in your communication pattern.
@@ -82,7 +110,10 @@ If you're visualizing data from an external application (i.e., not one of the pr
 If you're generating a kdts visualization, run the following command from within the directory 'anacin-x/event_graph_analysis'.
 
 ```
-python3 visualization/visualize_kernel_distance_time_series.py [Path to 'kdts.pkl' file with file name. This can be found in the directory that stores all your run directories.] --plot_type=box
+python3 visualization/visualize_kernel_distance_time_series.py KDTS --plot_type=box
+
+Positional Arguments
+KDTS  Kernel distance time series file (Can be found in the directory that stores all your run directories.)
 ```
 
 This will create the visualization file titled 'kernel_distance_time_series.png' within the 'anacin-x/event_graph_analysis' directory.
@@ -90,11 +121,22 @@ This will create the visualization file titled 'kernel_distance_time_series.png'
 If you're visualizing callstack data, do so with the following commands from within the root directory of your project.
 
 ```
-python3 anacin-x/event_graph_analysis/anomaly_detection.py [Path to 'kdts.pkl' file with file name] anacin-x/event_graph_analysis/anomaly_detection_policies/all.json -o flagged_indices.pkl
+python3 anacin-x/event_graph_analysis/anomaly_detection.py KDTS anacin-x/event_graph_analysis/anomaly_detection_policies/all.json -o flagged_indices.pkl
 
-python3 anacin-x/event_graph_analysis/callstack_analysis.py ['flagged_indices.pkl file name with same path as 'kdts.pkl'] [Path to 'kdts.pkl' file with file name] [path to executable filed used during tracing (must be the exact same file without being recompiled!)]
+Positional Arguments:
+KDTS  Kernel distance time series file
 
-python3 anacin-x/event_graph_analysis/visualization/visualize_callstack_report.py ['non_anomaly_report_for_policy_all.txt' file name with same path as 'kdts.pkl'] --plot_type="bar_chart"
+python3 anacin-x/event_graph_analysis/callstack_analysis.py FI KDTS E
+
+Positional Arguments:
+FI    Flagged indices pickle file produced by by 'anomaly_detection.py (will have the same path as kdts.pkl file)
+KDTS  Kernel distance time series file
+E     Executable file that was traced
+
+python3 anacin-x/event_graph_analysis/visualization/visualize_callstack_report.py AR --plot_type="bar_chart"
+
+Positional Arguments:
+AR    Anomaly report file with same path as kdts.pkl file (i.e., 'non_anomaly_report_for_policy_all.txt')
 ```
 
 If the above commands completed with no errors, you will find a file titled 'callstack_distribution.png' within your project directory that will visualize the relative normalized frequencies of callstacks within your communication pattern.  In particular, it will visualize the relative likelihood that each callstack function has an impact on non-determinism in your communication pattern.
