@@ -5,10 +5,14 @@ The following is a list of dependencies for ANACIN-X.  **Note** that if you foll
 The following packages need to be installed by the user:
 * spack
 * conda
-* C Compiler (ex. GCC)
+* C Compiler (e.g. GCC)
+* Message passing interface such as MPI (e.g. openmpi, mpich)
+  * If using automated installation, can also be installed via Spack.
 
 ### Installed by Spack
 The following packages will be installed via spack:
+* Message passing interface such as MPI (e.g. openmpi, mpich)
+  * If using automated installation, can also be linked to user installed version of MPI.
 * boost
 * cmake
 * igraph
