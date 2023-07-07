@@ -16,7 +16,7 @@ Non-deterministic results often arise unexpectedly in High Performance Computing
   2. The project team
   3. Publications associated with the software
   4. Copyright and license information
-
+* [Ready-to-use Apptainer container](https://hub.docker.com/repository/docker/globalcomputinglab/anacinx_prod/general)
 
 
 
